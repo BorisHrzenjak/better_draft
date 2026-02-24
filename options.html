@@ -36,8 +36,11 @@
 
       <!-- Model -->
       <div class="field">
-        <label for="modelSelect">Model</label>
-        <select id="modelSelect" class="hidden"></select>
+        <label for="modelComboInput">Model</label>
+        <div id="modelCombo" class="model-combo hidden">
+          <input type="text" id="modelComboInput" class="model-combo-input" placeholder="Search models…" spellcheck="false" autocomplete="off" />
+          <div id="modelComboList" class="model-combo-list hidden"></div>
+        </div>
         <input type="text" id="modelManual" placeholder="e.g. openai/gpt-4o" spellcheck="false" />
         <div class="field-meta" id="modelStatus"></div>
         <p class="field-hint">

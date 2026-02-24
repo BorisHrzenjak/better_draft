@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"C:\\\\Users\\\\Boris\\\\Documents\\\\Code\\\\better_draft\" && gh repo create better-draft --public --description \"Chrome extension that rewrites email drafts using any AI model from OpenRouter\" --source=. --remote=origin --push 2>&1)"
+    ]
+  }
+}

@@ -1,6 +1,8 @@
 const apiKeyInput = document.getElementById("apiKey");
 const toggleKeyBtn = document.getElementById("toggleKey");
-const modelSelect = document.getElementById("modelSelect");
+const modelCombo = document.getElementById("modelCombo");
+const modelComboInput = document.getElementById("modelComboInput");
+const modelComboList = document.getElementById("modelComboList");
 const modelManual = document.getElementById("modelManual");
 const modelStatus = document.getElementById("modelStatus");
 const saveBtn = document.getElementById("saveBtn");
@@ -36,6 +38,9 @@ const DEFAULT_PRESETS = [
 ];
 
 let modelsLoaded = false;
+let allModels = [];
+let selectedModelId = "";
+let activeIndex = -1;
 
 // ── Init ──────────────────────────────────────────────────────────────────────
 
@@ -85,26 +90,17 @@ async function fetchModels(apiKey, currentModel) {
     return;
   }
 
-  modelSelect.innerHTML = "";
-  models.forEach(({ id, name }) => {
-    const opt = document.createElement("option");
-    opt.value = id;
-    opt.textContent = name !== id ? `${name} (${id})` : id;
-    modelSelect.appendChild(opt);
-  });
+  allModels = models;
 
   if (currentModel) {
-    modelSelect.value = currentModel;
-    if (!modelSelect.value) {
-      const opt = document.createElement("option");
-      opt.value = currentModel;
-      opt.textContent = currentModel;
-      modelSelect.insertBefore(opt, modelSelect.firstChild);
-      modelSelect.value = currentModel;
+    if (!allModels.find(m => m.id === currentModel)) {
+      allModels.unshift({ id: currentModel, name: currentModel });
     }
+    selectedModelId = currentModel;
+    modelComboInput.value = currentModel;
   }
 
-  modelSelect.classList.remove("hidden");
+  modelCombo.classList.remove("hidden");
   modelManual.classList.add("hidden");
   setModelStatus(`${models.length} models loaded.`, "");
   modelsLoaded = true;
@@ -112,9 +108,122 @@ async function fetchModels(apiKey, currentModel) {
 
 function showManualInput(currentModel) {
   modelManual.classList.remove("hidden");
-  modelSelect.classList.add("hidden");
+  modelCombo.classList.add("hidden");
   if (currentModel) modelManual.value = currentModel;
 }
+
+// ── Model Combobox ─────────────────────────────────────────────────────────────
+
+function modelItemLabel(id, name) {
+  return name && name !== id ? `${name}  ·  ${id}` : id;
+}
+
+function filterModels(query) {
+  if (!query.trim()) return allModels;
+  const q = query.toLowerCase();
+  return allModels
+    .filter(m => m.id.toLowerCase().includes(q) || (m.name && m.name.toLowerCase().includes(q)))
+    .sort((a, b) => {
+      const aStart = a.id.toLowerCase().startsWith(q) || (a.name && a.name.toLowerCase().startsWith(q));
+      const bStart = b.id.toLowerCase().startsWith(q) || (b.name && b.name.toLowerCase().startsWith(q));
+      return aStart === bStart ? 0 : aStart ? -1 : 1;
+    });
+}
+
+function renderComboList(models) {
+  modelComboList.innerHTML = "";
+  activeIndex = -1;
+
+  if (!models.length) {
+    const empty = document.createElement("div");
+    empty.className = "model-combo-empty";
+    empty.textContent = "No results";
+    modelComboList.appendChild(empty);
+    return;
+  }
+
+  models.forEach((m) => {
+    const item = document.createElement("div");
+    item.className = "model-combo-item";
+    if (m.id === selectedModelId) item.classList.add("selected");
+    item.textContent = modelItemLabel(m.id, m.name);
+    item.dataset.id = m.id;
+    item.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      selectComboModel(m.id);
+      closeComboList();
+    });
+    modelComboList.appendChild(item);
+  });
+}
+
+function openComboList() {
+  renderComboList(filterModels(modelComboInput.value));
+  modelComboList.classList.remove("hidden");
+  const selected = modelComboList.querySelector(".selected");
+  if (selected) selected.scrollIntoView({ block: "nearest" });
+}
+
+function closeComboList() {
+  modelComboList.classList.add("hidden");
+  activeIndex = -1;
+}
+
+function selectComboModel(id) {
+  selectedModelId = id;
+  modelComboInput.value = id;
+}
+
+function setComboActiveIndex(idx) {
+  const items = modelComboList.querySelectorAll(".model-combo-item");
+  if (!items.length) return;
+  if (idx < 0) idx = items.length - 1;
+  if (idx >= items.length) idx = 0;
+  activeIndex = idx;
+  items.forEach((item, i) => item.classList.toggle("active", i === activeIndex));
+  items[activeIndex].scrollIntoView({ block: "nearest" });
+}
+
+modelComboInput.addEventListener("focus", () => {
+  modelComboInput.select();
+  openComboList();
+});
+
+modelComboInput.addEventListener("input", () => {
+  openComboList();
+});
+
+modelComboInput.addEventListener("keydown", (e) => {
+  const isOpen = !modelComboList.classList.contains("hidden");
+  if (e.key === "ArrowDown") {
+    e.preventDefault();
+    if (!isOpen) openComboList();
+    setComboActiveIndex(activeIndex + 1);
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    if (!isOpen) openComboList();
+    setComboActiveIndex(activeIndex - 1);
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    if (isOpen && activeIndex >= 0) {
+      const items = modelComboList.querySelectorAll(".model-combo-item");
+      if (items[activeIndex]) {
+        selectComboModel(items[activeIndex].dataset.id);
+        closeComboList();
+      }
+    }
+  } else if (e.key === "Escape") {
+    modelComboInput.value = selectedModelId;
+    closeComboList();
+  }
+});
+
+modelComboInput.addEventListener("blur", () => {
+  setTimeout(() => {
+    modelComboInput.value = selectedModelId;
+    closeComboList();
+  }, 150);
+});
 
 function setModelStatus(msg, type) {
   modelStatus.textContent = msg;
@@ -241,7 +350,7 @@ addPresetBtn.addEventListener("click", () => {
 saveBtn.addEventListener("click", () => {
   const apiKey = apiKeyInput.value.trim();
   const model = modelsLoaded
-    ? modelSelect.value
+    ? selectedModelId
     : modelManual.value.trim();
 
   if (!apiKey) {
