@@ -3,57 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Better Draft – Settings</title>
+  <title>Better Draft — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="options.css" />
 </head>
 <body>
 
-  <div class="card">
+  <div class="shell">
 
-    <div class="card-header">
-      <h1>Better <span>Draft</span> — Settings</h1>
-      <p>Configure your OpenRouter API key and preferred model.</p>
-    </div>
-
-    <!-- API Key -->
-    <div class="field">
-      <label for="apiKey">OpenRouter API Key</label>
-      <div class="input-row">
-        <input type="password" id="apiKey" placeholder="sk-or-…" autocomplete="off" spellcheck="false" />
-        <button class="toggle-btn" id="toggleKey">Show</button>
+    <!-- Header -->
+    <div class="page-header">
+      <div class="wordmark">
+        <span class="wordmark-prefix">better</span>
+        <span class="wordmark-main">Draft</span>
       </div>
+      <span class="page-title-label">Settings</span>
     </div>
 
-    <!-- Model -->
-    <div class="field">
-      <label for="modelSelect">Model</label>
+    <!-- Content -->
+    <div class="content">
 
-      <!-- Dynamic dropdown (shown when models load) -->
-      <select id="modelSelect" class="hidden"></select>
+      <!-- API Key -->
+      <div class="field">
+        <label for="apiKey">OpenRouter API Key</label>
+        <div class="input-row">
+          <input type="password" id="apiKey" placeholder="sk-or-…" autocomplete="off" spellcheck="false" />
+          <button class="toggle-btn" id="toggleKey">Show</button>
+        </div>
+      </div>
 
-      <!-- Manual fallback (shown when fetch fails or no key) -->
-      <input type="text" id="modelManual" placeholder="e.g. openai/gpt-4o" spellcheck="false" />
+      <!-- Model -->
+      <div class="field">
+        <label for="modelSelect">Model</label>
+        <select id="modelSelect" class="hidden"></select>
+        <input type="text" id="modelManual" placeholder="e.g. openai/gpt-4o" spellcheck="false" />
+        <div class="field-meta" id="modelStatus"></div>
+        <p class="field-hint">
+          Browse models at <a href="https://openrouter.ai/models" target="_blank">openrouter.ai/models</a>
+        </p>
+      </div>
 
-      <div class="model-status" id="modelStatus"></div>
-      <p class="field-hint">
-        Browse all available models at <a href="https://openrouter.ai/models" target="_blank">openrouter.ai/models</a>
-      </p>
+      <!-- Divider -->
+      <div class="divider"></div>
+
+      <!-- Tone Presets -->
+      <div class="field">
+        <div class="field-header">
+          <label>Tone Presets</label>
+          <span class="field-header-hint">Injected directly into the AI prompt</span>
+        </div>
+        <div id="presetList" class="preset-list"></div>
+        <button class="add-preset-btn" id="addPresetBtn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Add Tone
+        </button>
+      </div>
+
+      <!-- Save -->
+      <div class="save-row">
+        <div class="save-status" id="saveStatus"></div>
+        <button class="save-btn" id="saveBtn">Save Settings</button>
+      </div>
+
     </div>
-
-    <!-- Tone Presets -->
-    <div class="field">
-      <label>Tone Presets</label>
-      <p class="field-hint" style="margin-bottom:10px;">
-        Customize the tones available in the popup. The descriptor is injected into the AI prompt.
-      </p>
-      <div id="presetList" class="preset-list"></div>
-      <button class="add-preset-btn" id="addPresetBtn">+ Add Tone</button>
-    </div>
-
-    <!-- Save -->
-    <button class="save-btn" id="saveBtn">Save Settings</button>
-    <div class="save-status" id="saveStatus"></div>
-
   </div>
 
   <script src="options.js"></script>

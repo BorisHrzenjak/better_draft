@@ -118,7 +118,7 @@ function showManualInput(currentModel) {
 
 function setModelStatus(msg, type) {
   modelStatus.textContent = msg;
-  modelStatus.className = `model-status ${type}`;
+  modelStatus.className = `field-meta ${type}`;
 }
 
 apiKeyInput.addEventListener("blur", () => {
