@@ -1,0 +1,259 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  color: #1a1a2e;
+  background: #f8f9fb;
+  width: 420px;
+  min-height: 300px;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 12px;
+  background: #fff;
+  border-bottom: 1px solid #e8eaf0;
+}
+
+.header h1 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: #1a1a2e;
+}
+
+.header h1 span {
+  color: #5b5ef4;
+}
+
+.settings-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.settings-btn:hover {
+  color: #5b5ef4;
+  background: #f0f0ff;
+}
+
+/* ── Body ── */
+.body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Alert ── */
+.alert {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.alert-warn {
+  background: #fff8e1;
+  border: 1px solid #ffd54f;
+  color: #6b4f00;
+}
+
+.alert a {
+  color: #5b5ef4;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.alert a:hover {
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ── Labels & textareas ── */
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.label-row label {
+  margin-bottom: 0;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: #aaa;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.clear-btn:hover {
+  color: #c0392b;
+  background: #fdecea;
+}
+
+textarea {
+  width: 100%;
+  border: 1px solid #dde1ea;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #1a1a2e;
+  background: #fff;
+  resize: vertical;
+  line-height: 1.55;
+  transition: border-color 0.15s;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #5b5ef4;
+  box-shadow: 0 0 0 3px rgba(91, 94, 244, 0.12);
+}
+
+textarea[readonly] {
+  background: #f4f5f9;
+  color: #333;
+  cursor: default;
+}
+
+/* ── Tone pills ── */
+.tone-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tone-btn {
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1px solid #dde1ea;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.tone-btn:hover {
+  border-color: #5b5ef4;
+  color: #5b5ef4;
+}
+
+.tone-btn.active {
+  background: #5b5ef4;
+  border-color: #5b5ef4;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── Enhance button ── */
+.enhance-btn {
+  width: 100%;
+  padding: 10px;
+  background: #5b5ef4;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.enhance-btn:hover:not(:disabled) {
+  background: #4749d6;
+}
+
+.enhance-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Status ── */
+.status {
+  font-size: 12px;
+  min-height: 16px;
+  text-align: center;
+}
+
+.status.error {
+  color: #c0392b;
+}
+
+.status.loading {
+  color: #5b5ef4;
+}
+
+/* ── Output section ── */
+.output-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.output-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.copy-btn {
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid #dde1ea;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5b5ef4;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.copy-btn:hover {
+  background: #f0f0ff;
+  border-color: #5b5ef4;
+}
+
+.copy-btn.copied {
+  background: #e8f5e9;
+  border-color: #66bb6a;
+  color: #2e7d32;
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Better Draft – Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+
+  <div class="card">
+
+    <div class="card-header">
+      <h1>Better <span>Draft</span> — Settings</h1>
+      <p>Configure your OpenRouter API key and preferred model.</p>
+    </div>
+
+    <!-- API Key -->
+    <div class="field">
+      <label for="apiKey">OpenRouter API Key</label>
+      <div class="input-row">
+        <input type="password" id="apiKey" placeholder="sk-or-…" autocomplete="off" spellcheck="false" />
+        <button class="toggle-btn" id="toggleKey">Show</button>
+      </div>
+    </div>
+
+    <!-- Model -->
+    <div class="field">
+      <label for="modelSelect">Model</label>
+
+      <!-- Dynamic dropdown (shown when models load) -->
+      <select id="modelSelect" class="hidden"></select>
+
+      <!-- Manual fallback (shown when fetch fails or no key) -->
+      <input type="text" id="modelManual" placeholder="e.g. openai/gpt-4o" spellcheck="false" />
+
+      <div class="model-status" id="modelStatus"></div>
+      <p class="field-hint">
+        Browse all available models at <a href="https://openrouter.ai/models" target="_blank">openrouter.ai/models</a>
+      </p>
+    </div>
+
+    <!-- Tone Presets -->
+    <div class="field">
+      <label>Tone Presets</label>
+      <p class="field-hint" style="margin-bottom:10px;">
+        Customize the tones available in the popup. The descriptor is injected into the AI prompt.
+      </p>
+      <div id="presetList" class="preset-list"></div>
+      <button class="add-preset-btn" id="addPresetBtn">+ Add Tone</button>
+    </div>
+
+    <!-- Save -->
+    <button class="save-btn" id="saveBtn">Save Settings</button>
+    <div class="save-status" id="saveStatus"></div>
+
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

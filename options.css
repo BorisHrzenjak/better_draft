@@ -1,0 +1,341 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: #1a1a2e;
+  background: #f8f9fb;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e8eaf0;
+  padding: 32px;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.card-header h1 span {
+  color: #5b5ef4;
+}
+
+.card-header p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #777;
+}
+
+/* ── Field groups ── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+input[type="password"],
+input[type="text"],
+select {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid #dde1ea;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #1a1a2e;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+input[type="password"]:focus,
+input[type="text"]:focus,
+select:focus {
+  border-color: #5b5ef4;
+  box-shadow: 0 0 0 3px rgba(91, 94, 244, 0.12);
+}
+
+.toggle-btn {
+  padding: 9px 14px;
+  border: 1px solid #dde1ea;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.toggle-btn:hover {
+  border-color: #5b5ef4;
+  color: #5b5ef4;
+}
+
+.field-hint {
+  font-size: 12px;
+  color: #888;
+  line-height: 1.5;
+}
+
+.field-hint a {
+  color: #5b5ef4;
+  text-decoration: none;
+}
+
+.field-hint a:hover {
+  text-decoration: underline;
+}
+
+/* ── Model status ── */
+.model-status {
+  font-size: 12px;
+  color: #888;
+  min-height: 16px;
+}
+
+.model-status.error {
+  color: #c0392b;
+}
+
+.model-status.loading {
+  color: #5b5ef4;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ── Tone Presets ── */
+.preset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.preset-row {
+  border: 1px solid #e8eaf0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Collapsed summary card */
+.preset-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  min-height: 52px;
+}
+
+.preset-summary-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a1a2e;
+  white-space: nowrap;
+  min-width: 90px;
+}
+
+.preset-summary-desc {
+  flex: 1;
+  font-size: 12px;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preset-summary-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.edit-preset-btn {
+  padding: 4px 12px;
+  border: 1px solid #dde1ea;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5b5ef4;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.edit-preset-btn:hover {
+  background: #f0f0ff;
+  border-color: #5b5ef4;
+}
+
+.delete-preset-btn {
+  padding: 4px 8px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+  color: #bbb;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.delete-preset-btn:hover {
+  background: #fdecea;
+  border-color: #e57373;
+  color: #c0392b;
+}
+
+/* Expanded editor */
+.preset-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #e8eaf0;
+  background: #fafbfd;
+}
+
+.preset-editor .preset-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.preset-editor .preset-descriptor {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #dde1ea;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #1a1a2e;
+  background: #fff;
+  resize: vertical;
+  line-height: 1.6;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.preset-editor .preset-descriptor:focus {
+  border-color: #5b5ef4;
+  box-shadow: 0 0 0 3px rgba(91, 94, 244, 0.12);
+}
+
+.preset-editor-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.done-preset-btn {
+  padding: 6px 18px;
+  background: #5b5ef4;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.done-preset-btn:hover {
+  background: #4749d6;
+}
+
+.delete-preset-btn-ghost {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: #bbb;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: color 0.15s;
+}
+
+.delete-preset-btn-ghost:hover {
+  color: #c0392b;
+}
+
+/* Add tone button */
+.add-preset-btn {
+  padding: 7px 14px;
+  border: 1px dashed #c0c4d0;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #777;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.15s;
+}
+
+.add-preset-btn:hover {
+  border-color: #5b5ef4;
+  color: #5b5ef4;
+  background: #f7f7ff;
+}
+
+/* ── Save button ── */
+.save-btn {
+  padding: 11px;
+  background: #5b5ef4;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.save-btn:hover {
+  background: #4749d6;
+}
+
+/* ── Save status ── */
+.save-status {
+  font-size: 13px;
+  text-align: center;
+  min-height: 18px;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.save-status.error {
+  color: #c0392b;
+}
